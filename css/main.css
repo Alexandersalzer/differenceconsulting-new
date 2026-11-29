@@ -12,7 +12,7 @@
   --surface:   #FBFAF6;   /* raised cards / panels */
   --ink:       #1C1B19;   /* graphite - primary text */
   --ink-2:     #46443F;   /* secondary text */
-  --muted:     #6B6A66;   /* tertiary / captions */
+  --muted:     #656460;   /* tertiary / captions - min 4.5:1 also on --bg-2 */
   --hairline:  #E4DFD4;   /* borders / rules - soft, subtle */
   --hairline-2:#EDE9DF;
   /* On --bg-2 the base hairline all but disappears (--hairline-2 is the same
@@ -22,6 +22,7 @@
   --hairline-dark: rgba(244,241,234,0.14);   /* on --ink-block */
   --hairline-w:    1px;                      /* never 2 - that reads as a frame */
   --accent:    #7C8471;   /* single muted sage - used sparingly */
+  --accent-text: #646C5A; /* sage for small text (hover), min 4.5:1 on --bg and --bg-2 */
   --on-ink:    #F4F1EA;   /* text on dark blocks */
   --ink-block: #201F1C;   /* near-black block bg */
 
@@ -511,7 +512,8 @@ main > .hero { position: relative; z-index: 1; }
   flex-direction: column; align-items: center; justify-content: center; gap: 5px;
   transition: opacity 0.25s var(--ease);
 }
-.nav__toggle:hover, .nav__toggle:focus-visible { outline: none; }
+.nav__toggle:hover { outline: none; }
+.nav__toggle:focus-visible { outline: 2px solid var(--ink); outline-offset: 4px; }
 .nav__toggle:hover span, .nav__toggle:focus-visible span { background: var(--muted); }
 .nav__toggle span { display: block; width: 22px; height: 1.5px; background: var(--ink);
   transition: background 0.25s var(--ease); }
@@ -557,7 +559,9 @@ main > .hero { position: relative; z-index: 1; }
   font-size: 3rem; line-height: 1;
   transition: color 0.25s var(--ease);
 }
-.mobile-menu__close:hover, .mobile-menu__close:focus-visible { color: var(--muted); outline: none; }
+.mobile-menu__close:hover, .mobile-menu__close:focus-visible { color: var(--muted); }
+.mobile-menu__close:hover { outline: none; }
+.mobile-menu__close:focus-visible { outline: 2px solid var(--ink); outline-offset: 4px; }
 /* This is now the ONLY menu, at every width, so the column is capped rather
    than filling the viewport - an editorial list on the left, not rows
    stretched across 1440px. */
@@ -620,7 +624,7 @@ main > .hero { position: relative; z-index: 1; }
   display: inline-flex; align-items: center; min-height: 44px;
   color: var(--muted); transition: color 0.3s var(--ease);
 }
-.menu-sub a:hover { color: var(--accent); }
+.menu-sub a:hover { color: var(--accent-text); }
 .menu-sub a.is-current,
 .mobile-menu__links .link-row.is-current .link-row__label {
   color: var(--ink);
@@ -876,7 +880,7 @@ main > .hero { position: relative; z-index: 1; }
 }
 /* Only the hovered entry reacts; the others stay exactly as they were. */
 .path:hover { color: var(--accent); }
-.path:hover .path__go { color: var(--accent); gap: 1em; }
+.path:hover .path__go { color: var(--accent-text); gap: 1em; }
 .path:hover .path__go .arrow { transform: translateX(6px); }
 
 /* Not rendered below 980px: the field answers a hover, and there is no hover
@@ -1248,10 +1252,12 @@ html.js .vc__offset-media img.is-loaded { opacity: 1; }
 /* Sections fade in just before they enter view (see rootMargin in main.js),
    so the transition has finished by the time you actually reach them -
    quick and subtle, never something you scroll into mid-animation. */
-.reveal { opacity: 0; transition: opacity 0.35s var(--ease); }
-.reveal.is-visible { opacity: 1; }
+/* Visible by default: only hidden once main.js has set html.js, so the
+   content stays readable if the script never runs. */
+html.js .reveal { opacity: 0; transition: opacity 0.35s var(--ease); }
+html.js .reveal.is-visible { opacity: 1; }
 @media (prefers-reduced-motion: reduce) {
-  .reveal { opacity: 1; transition: none; }
+  html.js .reveal { opacity: 1; transition: none; }
 }
 
 /* ---- Logo animation ------------------------------------------------------ */

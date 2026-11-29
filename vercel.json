@@ -1,5 +1,12 @@
 {
   "cleanUrls": true,
+  "headers": [
+    {
+      "source": "/(.*)",
+      "has": [{ "type": "host", "value": "differenceconsulting-new.vercel.app" }],
+      "headers": [{ "key": "X-Robots-Tag", "value": "noindex, nofollow" }]
+    }
+  ],
   "redirects": [
     { "source": "/filosofi", "destination": "/differencismen", "permanent": true },
     { "source": "/filosofi.html", "destination": "/differencismen.html", "permanent": true },
