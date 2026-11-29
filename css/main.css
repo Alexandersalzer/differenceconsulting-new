@@ -2618,7 +2618,6 @@ html.js .reveal-seq > * { opacity: calc(0.16 + 0.84 * var(--lit, 0)); }
 @media (max-width: 599px) {
   /* Mobil: kompakt intro, lagom bildhöjder, mindre mellanrum. */
   .page-rickson .section { padding-block: var(--space-lg); }
-  .page-rickson .pagehero { padding-bottom: var(--space-md); }
   .rk-portrait { aspect-ratio: 1 / 1; }
   .rk-portrait img { object-position: 50% 22% !important; }
   .page-rickson .pagehero .grid { gap: var(--space-md); }
@@ -2659,6 +2658,16 @@ html.js .reveal-seq > * { opacity: calc(0.16 + 0.84 * var(--lit, 0)); }
 }
 @media (max-width: 599px) {
   .rk-hero .rk-portrait { aspect-ratio: 6 / 5; }
+}
+/* Rickson: inledningens text är längre än omslagets fasta höjd, så griden får växa
+   (min-height i stället för height) och porträttet följer radens höjd. Då får
+   heron samma luft under sig som de andra sidornas. */
+@media (min-width: 900px) {
+  .page-rickson .rk-hero .grid {
+    height: auto;
+    min-height: clamp(520px, calc(100svh - var(--nav-h) - var(--space-lg) * 2), 860px);
+  }
+  .page-rickson .rk-hero .rk-portrait { height: auto; }
 }
 /* Rickson: porträttet är stående på alla bredder (Klubb och Kontakt behåller sina format). */
 @media (max-width: 899px) {
