@@ -2816,7 +2816,8 @@ html.js .reveal-seq > * { opacity: calc(0.16 + 0.84 * var(--lit, 0)); }
    vänsterställning. Muren påverkas inte (klassen sitter aldrig på dess container). */
 .sec-center { text-align: center; }
 .sec-center > *,
-.sec-center .fn-close > * { margin-inline: auto; }
+.sec-center .fn-close > *,
+.sec-center .sek-return > * { margin-inline: auto; }
 .sec-center .dz-sign { text-align: center; }
 .sec-center .dz-links { justify-content: center; }
 .sec-center .grid,
