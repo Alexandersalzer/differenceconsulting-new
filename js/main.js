@@ -495,3 +495,22 @@
     } else start();
   })();
 })();
+
+/* Systemet: Fördjupa dig. Kapitlen är <details> och fungerar utan skript; här öppnas
+   rätt kapitel när man kommer via en länk (#lagarna, #tillstanden ...) eller klickar
+   på samma ankarlänk igen. */
+(function () {
+  if (!document.querySelector('details.deep')) return;
+  var openFor = function (hash) {
+    if (!hash || hash.length < 2) return;
+    var el = document.getElementById(decodeURIComponent(hash.slice(1)));
+    var d = el && el.closest('details');
+    if (d && !d.open) d.open = true;
+  };
+  openFor(location.hash);
+  window.addEventListener('hashchange', function () { openFor(location.hash); });
+  document.addEventListener('click', function (e) {
+    var a = e.target.closest && e.target.closest('a[href^="#"]');
+    if (a) openFor(a.getAttribute('href'));
+  });
+})();

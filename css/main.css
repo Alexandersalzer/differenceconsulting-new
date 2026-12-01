@@ -2716,9 +2716,6 @@ html.js .reveal-seq > * { opacity: calc(0.16 + 0.84 * var(--lit, 0)); }
 /* Periodernas korta rad (Kontinuitet genom säsongen. / Fördjupa. / Etablera.): samma behandling i alla tre - Lora kursiv i T4-storlek. */
 .up-tag { font-family: var(--serif); font-style: italic; font-size: var(--step-1); line-height: 1.3; color: var(--ink-2); }
 .up-sig .up-tag { margin-top: var(--space-sm); }
-/* Min rekommendation: diskret etikett mellan rubriken och taggen i helsäsongen. */
-.up-rec { margin-top: var(--stack-1); }
-.up-rec + .up-tag { margin-top: var(--stack-1); }
 /* Mobil: Split-regeln lyfter .h3 till T2, men här står H2 Din tid på träningsfältet direkt ovanför - En hel säsong behåller T3. */
 @media (max-width: 759px) { .up-sig .h3 { font-size: var(--step-2); } }
 .up-close { margin-top: var(--stack-3); }
@@ -2763,12 +2760,7 @@ html.js .reveal-seq > * { opacity: calc(0.16 + 0.84 * var(--lit, 0)); }
 .fn-sign { font-family: var(--sans); font-weight: 500; font-size: var(--step-0); letter-spacing: 0.18em; line-height: 2.1; text-transform: uppercase; color: var(--ink); }
 .fn-sign span { display: block; }
 /* Delad rad (Återgången): linje överst, rubrik vänster, text höger. */
-.fn-split { margin-top: var(--space-lg); padding-top: var(--space-md); border-top: var(--hairline-w) solid var(--hairline); }
 /* Exemplet: en rad per del, etiketten till vänster på dator. */
-/* Ur Differencismens lagar: egen del under funktionerna, lagen i Zilla-versaler som koderna. */
-.fn-laws { margin-top: var(--space-xl); }
-.fn-laws .fn-grid { margin-top: var(--space-md); }
-.fn-law { overflow-wrap: break-word; }
 .ex-list { margin-top: var(--space-lg); }
 .ex-row { border-top: var(--hairline-w) solid var(--hairline-alt); padding-block: var(--space-md); }
 .ex-row .body { margin-top: var(--stack-1); }
@@ -2780,7 +2772,7 @@ html.js .reveal-seq > * { opacity: calc(0.16 + 0.84 * var(--lit, 0)); }
 .sys-close .rk-wall { margin-block: var(--space-lg); }
 .sys-close .dz-sign, .fil-close .dz-sign { margin-top: var(--stack-3); }
 /* Ankarmål under den klistrade headern. */
-#sekunden, #exemplet, #sammanhanget, #funktionerna, #lagarna, #tillstanden, #kontrollpunkterna, #standarden, #traningsfaltet, #manniskosynen, #visionen, #pelarna, #process, #vagledarskapet { scroll-margin-top: 96px; }
+#sekunden, #exemplet, #sammanhanget, #funktionerna, #lagarna, #tillstanden, #kontrollpunkterna, #standarden, #fordjupa, #traningsfaltet, #manniskosynen, #visionen, #pelarna, #process, #vagledarskapet { scroll-margin-top: 96px; }
 /* Klubb: Träningsfältet som underrubrik (två delar via .kl-pair); datorbilden under i full bredd. */
 .kl-sub { margin-top: var(--space-xl); }
 .kl-wide { margin-top: var(--space-xl); aspect-ratio: 16 / 9; }
@@ -2817,4 +2809,90 @@ html.js .reveal-seq > * { opacity: calc(0.16 + 0.84 * var(--lit, 0)); }
 .dc-card__title { color: var(--on-ink); max-width: 20ch; }
 @media (max-width: 599px) {
   .home-feature__media--card { height: 72svh; min-height: 440px; }
+}
+
+/* Filosofin och Systemet: enspaltiga sektioner centreras. Text och rubriker står i
+   mitten med sina textbredder centrerade; rutnät, rader och split behåller sin
+   vänsterställning. Muren påverkas inte (klassen sitter aldrig på dess container). */
+.sec-center { text-align: center; }
+.sec-center > *,
+.sec-center .fn-close > * { margin-inline: auto; }
+.sec-center .dz-sign { text-align: center; }
+.sec-center .dz-links { justify-content: center; }
+.sec-center .grid,
+.sec-center .arbete,
+.sec-center .fn-grid { text-align: left; }
+
+/* Filosofin: pelarnas sammanfattning - fem rader, tydligt mellanrum, tre rader. */
+.dz-pillar-sum > * + * { margin-top: var(--space-md); }
+
+/* ---- Systemet: Utforska Systemet, Sekunden, Fördjupa dig -------------------
+   Utforska Systemet: innehållsnavigering under introduktionen. Tunna linjer,
+   namnen i Lora, en diskret pil; två spalter på dator, en kompakt spalt på mobil. */
+.sys-nav { margin-top: var(--space-xl); max-width: 52rem; text-align: left; }
+.sys-nav__title { text-align: center; }
+.sys-nav__list { display: grid; column-gap: var(--space-lg); margin-top: var(--stack-2); border-top: var(--hairline-w) solid var(--hairline); }
+@media (min-width: 760px) { .sys-nav__list { grid-template-columns: 1fr 1fr; } }
+.sys-nav__list a {
+  display: flex; align-items: center; justify-content: space-between; gap: var(--space-sm);
+  min-height: 2.75rem; padding-block: 0.55rem;
+  border-bottom: var(--hairline-w) solid var(--hairline);
+  font-family: var(--serif); font-size: var(--step-1); line-height: 1.25; color: var(--ink); text-decoration: none;
+}
+.sys-nav__list .arrow { font-family: var(--sans); font-size: var(--step-0); color: var(--muted); transition: transform 0.25s var(--ease), color 0.25s var(--ease); }
+.sys-nav__list a:hover .arrow, .sys-nav__list a:focus-visible .arrow { color: var(--ink); transform: translateY(2px); }
+
+/* Sekunden (mörk): sambandslagen på två rader, Återgången som mindre del under en tunn linje. */
+.sek-law span { display: block; }
+.sek-return { margin-top: var(--space-lg); padding-top: var(--space-md); border-top: var(--hairline-w) solid var(--hairline-dark); }
+
+/* Avslutets rubrik: en rad per formulering. */
+.sys-close__title span { display: block; }
+
+/* Fördjupa dig: fyra innehållskapitel. Hela rubrikraden är klickbar, plus blir minus
+   när kapitlet öppnas, innehållet tonar in direkt under rubriken. */
+.deep-list { margin-top: var(--space-lg); border-top: var(--hairline-w) solid var(--hairline); }
+.deep { border-bottom: var(--hairline-w) solid var(--hairline); }
+.deep__head {
+  display: grid; grid-template-columns: 1fr auto; column-gap: var(--space-md); align-items: center;
+  padding-block: var(--space-md); cursor: pointer; list-style: none;
+}
+.deep__head::-webkit-details-marker { display: none; }
+.deep__head:focus-visible { outline: 2px solid var(--ink); outline-offset: 4px; }
+.deep__title { grid-column: 1; font-family: var(--serif); font-weight: 400; font-size: var(--step-2); line-height: 1.15; letter-spacing: -0.015em; color: var(--ink); }
+.deep__q { grid-column: 1; margin-top: 0.35rem; font-family: var(--serif); font-style: italic; font-size: var(--step-0); color: var(--ink-2); }
+.deep__icon { grid-column: 2; grid-row: 1 / span 2; position: relative; width: 1.1rem; height: 1.1rem; }
+.deep__icon::before, .deep__icon::after {
+  content: ""; position: absolute; left: 0; top: 50%; width: 100%; height: 1.5px; margin-top: -0.75px;
+  background: var(--ink); transition: transform 0.25s var(--ease), opacity 0.25s var(--ease);
+}
+.deep__icon::after { transform: rotate(90deg); }
+.deep[open] .deep__icon::after { transform: rotate(0deg); opacity: 0; }
+.deep__head:hover .deep__title { color: var(--ink-2); }
+.deep__body { padding-bottom: var(--space-lg); }
+.deep__body > .fn-grid:first-child { margin-top: 0; }
+.deep[open] .deep__body { animation: deep-in 0.3s var(--ease); }
+@keyframes deep-in { from { opacity: 0; transform: translateY(-4px); } to { opacity: 1; transform: none; } }
+@media (prefers-reduced-motion: reduce) {
+  .deep[open] .deep__body { animation: none; }
+  .deep__icon::before, .deep__icon::after, .sys-nav__list .arrow { transition: none; }
+}
+.deep__rows { margin-top: var(--space-md); }
+/* Lagarna: en lag i taget, tunn linje emellan, förklaringen under. */
+.deep-law { padding-block: var(--space-md); border-bottom: var(--hairline-w) solid var(--hairline); }
+.deep-law:first-child { padding-top: 0; }
+.deep-law .fn-note { margin-top: var(--stack-1); }
+.deep-law .fn-code { overflow-wrap: break-word; }
+.deep-laws + .fn-close { border-top: 0; }
+
+/* Varje del har en funktion: två spalter även på mobil (Ricksons önskan). Tätare
+   spaltluft och funktionsorden ett steg mindre så att orden ryms; det långa
+   namnet Kontrollpunkterna får avstavas (&shy;) om spalten är för smal. */
+@media (max-width: 759px) {
+  .fn-grid--display { grid-template-columns: 1fr 1fr; column-gap: var(--space-md); }
+  .fn-grid--display .fn-word { font-size: var(--step-2); }
+  .fn-grid--display .fn-label { hyphens: manual; }
+  /* Namn och ord delar radhöjd över spalterna (subgrid), så funktionsorden står på
+     samma linje även när Kontrollpunkterna bryts till två rader. */
+  .fn-grid--display > * { display: grid; grid-row: span 2; grid-template-rows: subgrid; row-gap: 0; align-content: start; }
 }
