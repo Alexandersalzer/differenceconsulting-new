@@ -8,6 +8,7 @@
     }
   ],
   "redirects": [
+    { "source": "/:path*", "has": [{ "type": "host", "value": "www.differenceconsulting.se" }], "destination": "https://differenceconsulting.se/:path*", "permanent": true },
     { "source": "/filosofi", "destination": "/differencismen", "permanent": true },
     { "source": "/filosofi.html", "destination": "/differencismen.html", "permanent": true },
     { "source": "/differencismen-grundlagarna", "destination": "/differencismen#grundlagarna", "permanent": true },

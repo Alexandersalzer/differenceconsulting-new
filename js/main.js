@@ -3,7 +3,10 @@
 (function () {
   // Mark that JS is running, so the CSS fade-in only applies when we can
   // actually add .is-loaded. Set first thing to avoid a flash.
-  document.documentElement.classList.add('js');
+  // If the head's 4 s safety timer already gave up on us (js-off), leave the
+  // page in its readable no-JS state instead of hiding it again.
+  var root = document.documentElement;
+  if (!root.classList.contains('js-off')) root.classList.add('js', 'js-ready');
 
   // Fade each image in once it has decoded - no half-drawn pop-in.
   var markLoaded = function (img) { img.classList.add('is-loaded'); };
