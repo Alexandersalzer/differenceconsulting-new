@@ -500,17 +500,65 @@
    rätt kapitel när man kommer via en länk (#lagarna, #tillstanden ...) eller klickar
    på samma ankarlänk igen. */
 (function () {
-  if (!document.querySelector('details.deep')) return;
-  var openFor = function (hash) {
-    if (!hash || hash.length < 2) return;
-    var el = document.getElementById(decodeURIComponent(hash.slice(1)));
-    var d = el && el.closest('details');
-    if (d && !d.open) d.open = true;
+  /* Systemet: Fördjupningens flikar. Innehållet byts på plats; gamla ankare
+     (#tillstanden, #kontrollpunkterna, #lagarna) öppnar rätt flik. Utan JS
+     visas alla delar under varandra (CSS döljer då flikraden). */
+  var tabs = document.querySelector('.sys-tabs');
+  if (!tabs) return;
+  var wrap = tabs.querySelector('.sys-tabs__panels');
+  var btns = [].slice.call(tabs.querySelectorAll('[role="tab"]'));
+  var panels = btns.map(function (b) { return document.getElementById(b.getAttribute('aria-controls')); });
+  var navH = function () { var h = document.querySelector('.site-header'); return h ? h.getBoundingClientRect().height : 0; };
+  var show = function (id) {
+    btns.forEach(function (b, i) {
+      var on = panels[i].id === id;
+      b.setAttribute('aria-selected', on ? 'true' : 'false');
+      b.tabIndex = on ? 0 : -1;
+      panels[i].hidden = !on;
+    });
   };
-  openFor(location.hash);
-  window.addEventListener('hashchange', function () { openFor(location.hash); });
+  // Efter ett byte: står man längre ner än flikens början hamnar man där den börjar.
+  var toStart = function () {
+    var off = navH() + 8;
+    var top = wrap.getBoundingClientRect().top;
+    if (top < off) window.scrollBy(0, top - off);
+  };
+  var target = function (hash) {
+    if (!hash || hash.length < 2) return null;
+    var el = document.getElementById(decodeURIComponent(hash.slice(1)));
+    var p = el && el.closest('.sys-panel');
+    return p ? { panel: p, el: el } : null;
+  };
+  show(panels[0].id);
+  var first = target(location.hash);
+  if (first) {
+    show(first.panel.id);
+    requestAnimationFrame(function () { first.el.scrollIntoView(); });
+  }
+  btns.forEach(function (b, i) {
+    b.addEventListener('click', function () { show(panels[i].id); toStart(); });
+    b.addEventListener('keydown', function (e) {
+      var k = e.key, n = btns.length, j = -1;
+      if (k === 'ArrowRight' || k === 'ArrowDown') j = (i + 1) % n;
+      else if (k === 'ArrowLeft' || k === 'ArrowUp') j = (i - 1 + n) % n;
+      else if (k === 'Home') j = 0;
+      else if (k === 'End') j = n - 1;
+      if (j < 0) return;
+      e.preventDefault();
+      show(panels[j].id);
+      btns[j].focus();
+    });
+  });
   document.addEventListener('click', function (e) {
     var a = e.target.closest && e.target.closest('a[href^="#"]');
-    if (a) openFor(a.getAttribute('href'));
+    if (!a) return;
+    var t = a.getAttribute('data-tab');
+    if (t) { e.preventDefault(); show(t); toStart(); var bt = document.getElementById('tab-' + t); if (bt) bt.focus({ preventScroll: true }); return; }
+    var r = target(a.getAttribute('href'));
+    if (r) show(r.panel.id);
+  });
+  window.addEventListener('hashchange', function () {
+    var r = target(location.hash);
+    if (r) { show(r.panel.id); r.el.scrollIntoView(); }
   });
 })();
