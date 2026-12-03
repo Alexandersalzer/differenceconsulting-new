@@ -2842,6 +2842,16 @@ html.js .reveal-seq > * { opacity: calc(0.16 + 0.84 * var(--lit, 0)); }
 .sec-center .arbete,
 .sec-center .fn-grid { text-align: left; }
 
+/* Briefens tillägg (dec 2026): Före / Efter / Över tid i tre spalter även på mobil,
+   startsidans BRICK-rad mellan två linjer, Individs fråga som egen fet rad. */
+.fn-grid--trio { grid-template-columns: repeat(3, minmax(0, 1fr)); column-gap: var(--space-md); }
+.fn-grid--trio + .fn-close { margin-top: 0; }
+.home-brick { margin-top: var(--space-xl); padding-top: var(--space-xl); border-top: var(--hairline-w) solid var(--hairline); }
+.home-brick .statement-caps { margin: 0; }
+/* Lika mycket luft under BRICK-raden som mellan linjen och raden. */
+.home-feature--brick { padding-bottom: var(--space-xl); }
+.ind-ask { margin-bottom: var(--space-sm); }
+
 /* Filosofin: pelarnas sammanfattning - fem rader, tydligt mellanrum, tre rader. */
 .dz-pillar-sum > * + * { margin-top: var(--space-md); }
 
