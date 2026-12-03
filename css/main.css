@@ -2705,9 +2705,9 @@ html.js .reveal-seq > * { opacity: calc(0.16 + 0.84 * var(--lit, 0)); }
 .kt-place p { margin: 0; }
 .kt-place p + p { margin-top: var(--space-xs); }
 .kt-place .kt-company { margin-bottom: var(--space-sm); font-family: var(--serif); font-size: var(--step-1); color: var(--ink); }
-/* Sociala kanaler: under varandra under en tunn linje, ikon och namn på samma rad,
+/* Sociala kanaler: under varandra, ikon och namn på samma rad,
    samma typografi som e-post och telefon. 44px tryckyta. */
-.kt-social { list-style: none; margin: var(--space-md) 0 0; padding: var(--space-sm) 0 0; border-top: var(--hairline-w) solid var(--hairline); max-width: 22rem; }
+.kt-social { list-style: none; margin: var(--space-sm) 0 0; padding: 0; }
 .kt-social a {
   display: flex; align-items: center; gap: 0.75rem; min-height: 44px;
   font-family: var(--sans); font-size: var(--step-0); color: var(--ink-2); text-decoration: none;
