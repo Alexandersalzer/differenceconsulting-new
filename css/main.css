@@ -839,6 +839,10 @@ main > .hero { position: relative; z-index: 1; }
 .container + .container.paths { margin-top: var(--space-lg); }
 /* Om oss: bara listan, ingen bildyta bredvid. */
 .paths.paths--solo { grid-template-columns: 1fr; }
+/* Om oss: D:et med "Consulting" under, i stället för bild. */
+.om-mark { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: var(--space-md); padding-block: var(--space-lg); }
+.om-mark__d { display: block; width: clamp(120px, 30vw, 200px); height: auto; fill: var(--ink); }
+.om-mark__word { font-family: var(--serif); font-size: var(--step-1); line-height: 1; letter-spacing: 0.32em; padding-left: 0.32em; text-transform: uppercase; color: var(--muted); }
 /* Each entry is an editorial choice, not a row in a table: a small label, the
    name in serif, and a quiet cue underneath. Generous air, one thin rule
    between them, nothing that reads as a card.
