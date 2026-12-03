@@ -2846,6 +2846,12 @@ html.js .reveal-seq > * { opacity: calc(0.16 + 0.84 * var(--lit, 0)); }
    startsidans BRICK-rad mellan två linjer, Individs fråga som egen fet rad. */
 .fn-grid--trio { grid-template-columns: repeat(3, minmax(0, 1fr)); column-gap: var(--space-md); }
 .fn-grid--trio + .fn-close { margin-top: 0; }
+.fn-grid--trio .fn-word { white-space: nowrap; }
+/* Mobil: ordet och punkten på samma rad */
+@media (max-width: 599px) {
+  .fn-grid--trio { column-gap: var(--space-sm); }
+  .fn-grid--trio .fn-word { font-size: min(var(--step-2), 5.8vw); }
+}
 .home-brick { margin-top: var(--space-xl); padding-top: var(--space-xl); border-top: var(--hairline-w) solid var(--hairline); }
 .home-brick .statement-caps { margin: 0; }
 /* Lika mycket luft under BRICK-raden som mellan linjen och raden. */
