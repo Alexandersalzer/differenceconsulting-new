@@ -501,7 +501,7 @@
    på samma ankarlänk igen. */
 (function () {
   /* Systemet: Fördjupningens flikar. Innehållet byts på plats; gamla ankare
-     (#tillstanden, #kontrollpunkterna, #lagarna) öppnar rätt flik. Utan JS
+     (#tillstanden, #praktiken, #kontrollpunkterna, #lagarna) öppnar rätt flik. Utan JS
      visas alla delar under varandra (CSS döljer då flikraden). */
   var tabs = document.querySelector('.sys-tabs');
   if (!tabs) return;
