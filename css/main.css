@@ -2659,6 +2659,8 @@ html.js .reveal-seq > * { opacity: calc(0.16 + 0.84 * var(--lit, 0)); }
 .rk-talk:hover .cta { color: var(--ink); border-color: var(--ink); }
 /* Arbetsbilden: mellanstor, stående - inte full bredd. */
 .rk-work { aspect-ratio: 5 / 6; }
+/* Papper och penna: texten är längre än bilden - bilden linjerar med textens överkant. */
+.page-rickson .grid--media.rk-gap { align-items: start; }
 @media (max-width: 599px) {
   /* Mobil: kompakt intro, lagom bildhöjder, mindre mellanrum. */
   .page-rickson .section { padding-block: var(--space-lg); }
@@ -2939,7 +2941,6 @@ html.js .reveal-seq > * { opacity: calc(0.16 + 0.84 * var(--lit, 0)); }
 .sys-tabs__tab:focus-visible { outline: 2px solid var(--ink); outline-offset: -2px; }
 .js-ready .sys-tabs__panels { margin-top: var(--space-lg); }
 html:not(.js-ready) .sys-panel + .sys-panel { margin-top: var(--space-xl); padding-top: var(--space-lg); border-top: var(--hairline-w) solid var(--hairline-alt); }
-}
 .sys-panel__title { margin-top: var(--stack-1); }
 .sys-panel__body { margin-top: var(--stack-2); }
 .sys-block { margin-top: var(--space-lg); padding-top: var(--space-lg); border-top: var(--hairline-w) solid var(--hairline-alt); }
@@ -2963,6 +2964,22 @@ html:not(.js-ready) .sys-panel + .sys-panel { margin-top: var(--space-xl); paddi
 .sys-checks .fn-note { margin-top: 0.35rem; }
 .sys-pager { display: flex; flex-wrap: wrap; justify-content: space-between; gap: var(--space-md); margin-top: var(--space-lg); padding-top: var(--space-md); border-top: var(--hairline-w) solid var(--hairline-alt); }
 .sys-pager__next { margin-left: auto; }
+/* Systemet: koderna under varandra, och systemkartan (Arbetsrörelsen i sin helhet).
+   Mobil: lodrät med pilar nedåt. Dator: vågrät över flera rader med pilar åt höger.
+   Sista steget får en återkommande pil – nästa situation för arbetet vidare. */
+@media (min-width: 760px) { #traningsfaltet .fn-grid--3 { grid-template-columns: repeat(3, minmax(0, 1fr)); column-gap: var(--space-lg); } }
+.sys-codes { margin-top: var(--space-md); }
+.sys-codes > * { margin: 0; }
+.sys-codes > * + * { margin-top: var(--stack-1); }
+.sys-map { list-style: none; margin: var(--space-md) 0 0; padding: 0; display: flex; flex-direction: column; align-items: flex-start; gap: 0.4rem; font-family: var(--serif); font-size: var(--step-1); line-height: 1.3; color: var(--ink); }
+.sys-map li { display: flex; flex-direction: column; align-items: flex-start; gap: 0.4rem; }
+.sys-map li::after { content: "\2193" / ""; font-family: var(--sans); font-size: var(--step-0); line-height: 1; color: var(--muted); }
+.sys-map li:last-child::after { content: "\21BA" / ""; }
+@media (min-width: 760px) {
+  .sys-map { flex-direction: row; flex-wrap: wrap; align-items: baseline; column-gap: 0.9rem; row-gap: var(--space-sm); }
+  .sys-map li { flex-direction: row; align-items: baseline; gap: 0.9rem; }
+  .sys-map li::after { content: "\2192" / ""; }
+}
 
 /* Exemplet och Standarden: rader med etikett, bärande ord och förklaring. */
 .ex-word { margin-top: 0; }

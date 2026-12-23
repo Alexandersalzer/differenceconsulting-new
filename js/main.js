@@ -303,7 +303,7 @@
       });
     });
   }
-  // Kvitton: "Visa fler kvitton" visar de fyra sista omdömena på samma sida
+  // Kvitton: "Visa fler kvitton" visar alla dolda omdömen (kv-card--extra) på samma sida
   // och försvinner sedan.
   var kvToggle = document.querySelector('.kv-toggle');
   if (kvToggle) kvToggle.addEventListener('click', function () {
