@@ -1,0 +1,7 @@
+kallmaterial/
+node_modules
+.vercel
+.env
+.env.local
+assets-original
+brief-bilder/
